@@ -12,7 +12,7 @@ Captura de pantalla del dashboard funcionando:
 
 
 Link directo al dashboard publicado en Streamlit Community Cloud:
-A
+https://tarea4lifeexpectancy-4kkko2suzmdzj6f3pe4nez.streamlit.app/
 
 
 Hallazgos principales del EDA:
