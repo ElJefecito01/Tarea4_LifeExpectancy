@@ -19,8 +19,12 @@ Life Expectancy (WHO), utilizado para estudiar factores relacionados con la
 esperanza de vida en diferentes países.
 """)
 
+@st.cache_data
+def cargar_datos():
+    return pd.read_csv("Life Expectancy Data.csv")
+
 # Cargar datos
-df = pd.read_csv("Life Expectancy Data.csv")
+df = cargar_datos()
 
 # ==========================
 # SIDEBAR - FILTROS
@@ -87,7 +91,18 @@ st.dataframe(df_filtrado)
 
 st.subheader("Visualizaciones")
 
+st.write("""
+Las siguientes visualizaciones nos permitirán explorar algunas de las relaciones más importantes
+identificadas durante el análisis exploratorio de datos. Y es que estas gráficas facilitan la interpretación
+de los resultados relacionados con la esperanza de vida, la escolaridad y los indicadores económicos.
+""")
+
 st.write("Relación entre escolaridad y esperanza de vida")
+
+st.write("""
+Esta gráfica nos permite observar cómo varía la esperanza de vida en función de los niveles
+de escolaridad registrados en los diferentes países con respecto al tiempo.
+""")
 
 fig, ax = plt.subplots(figsize=(8,5))
 
@@ -108,6 +123,11 @@ st.pyplot(fig)
 # ==========================
 
 st.subheader("Evolución de la esperanza de vida a través del tiempo")
+
+st.write("""
+La siguiente visualización nos muestra el comportamiento de la esperanza de vida promedio
+a lo largo del periodo analizado (2000-2015).
+""")
 
 tendencia = (
     df[df["Status"] == estado]
@@ -138,6 +158,11 @@ st.pyplot(fig2)
 # ==========================
 
 st.subheader("Relación entre PIB y esperanza de vida")
+
+st.write("""
+Esta gráfica nos permite explorar la relación existente entre el producto interno bruto (PIB)
+y la esperanza de vida observada en los países seleccionados.
+""")
 
 fig3, ax3 = plt.subplots(figsize=(8,5))
 
@@ -216,4 +241,14 @@ Se recomienda fortalecer las estrategias orientadas a mejorar el acceso a la edu
 la atención en la salud y las condiciones de desarrollo social, especialmente
 en los países que presentan menores niveles de esperanza de vida, con el objetivo de mejorar 
 la calidad de vida de la población, reducir las desigualdades y asi mismo, aumentar la esperanza de vida.
+
+### Conclusión general
+
+Para finalizar decimos que, los resultados obtenidos muestran que variables relacionadas
+con la educación, el desarrollo económico y las condiciones de salud presentan una
+relación importante con la esperanza de vida de la población. Por el otro lado, las
+diferencias identificadas entre países desarrollados y en desarrollo evidencian la
+importancia de fortalecer políticas orientadas al bienestar social y al mejoramiento
+de las condiciones de vida de la población.
+
 """)
